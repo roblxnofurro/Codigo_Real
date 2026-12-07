@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# SO
+Thumbs.db
+desktop.ini
+.DS_Store
+# Editor
+.vscode/
+# Claude local
+.claude/settings.local.json

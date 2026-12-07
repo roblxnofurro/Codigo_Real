@@ -1,0 +1,3 @@
+# Solo para generar recursos en local. La web publicada no ejecuta Python.
+numpy>=1.26
+Pillow>=10.0

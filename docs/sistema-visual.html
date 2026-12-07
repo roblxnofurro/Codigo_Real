@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WEB 12 · Sistema visual</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles/fonts.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/animations.css">
+  <style>
+    /* Solo para maquetar esta hoja de referencia. */
+    .sg { max-width: 64rem; margin: 0 auto; padding: var(--s-7) var(--s-5) var(--s-9); }
+    .sg > header { display: grid; gap: var(--s-3); margin-bottom: var(--s-8); }
+    .sg section { padding: var(--s-7) 0; border-top: 1px solid var(--c-line); }
+    .sg h2 { margin-bottom: var(--s-2); }
+    .sg .why { max-width: var(--measure); color: var(--text-muted); margin-bottom: var(--s-6); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--s-6); align-items: center; }
+    .stack { display: grid; gap: var(--s-4); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-4); }
+    .sw { display: grid; gap: var(--s-2); font-size: var(--fs-small); }
+    .sw__chip { height: 72px; border-radius: var(--radius-s); border: 1px solid var(--c-line); }
+    .sw code { color: var(--text-muted); font-size: 0.75rem; }
+    .sw b { font-weight: 500; }
+    .ratio { display: flex; height: 18px; border-radius: 2px; overflow: hidden; margin-top: var(--s-5); }
+    .label { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: var(--s-2); }
+    .demo-seal { display: grid; justify-items: center; gap: var(--s-2); }
+    .type-row { display: grid; grid-template-columns: 9rem 1fr; gap: var(--s-4); align-items: baseline; padding: var(--s-3) 0; border-bottom: 1px solid var(--c-line); }
+    @media (max-width: 560px) { .type-row { grid-template-columns: 1fr; gap: var(--s-1); } }
+    .letter { max-width: 30rem; padding: var(--s-7) var(--s-6); }
+    .letter p { font-family: var(--font-editorial); font-size: 1.22rem; line-height: 1.6; }
+    .letter .t-script { color: #5B3E7E; font-size: 2.6rem; }
+    .icons { display: flex; flex-wrap: wrap; gap: var(--s-5); }
+    .icons figure { display: grid; justify-items: center; gap: var(--s-2); color: var(--c-gold); }
+    .icons svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+    .icons figcaption { font-size: 0.72rem; color: var(--text-muted); }
+    .photo-demo { width: min(100%, 340px); aspect-ratio: 4/5; }
+    .photo-demo .placeholder { position: absolute; inset: 0;
+      background: radial-gradient(40% 30% at 40% 38%, #d9c9b0, transparent 70%),
+                  radial-gradient(60% 50% at 60% 80%, #6b5a4a, transparent 70%),
+                  linear-gradient(#8a8f94, #3d3a38); }
+    .veil-demo { position: relative; width: 260px; height: 160px; overflow: hidden; border-radius: var(--radius-s); border: 1px solid var(--c-line); background: var(--c-ink-green); display: grid; place-items: center; }
+    .veil-demo .veil { position: absolute; }
+  </style>
+</head>
+<body>
+<main class="sg">
+
+  <header>
+    <span class="t-eyebrow">WEB 12 · Fase 1</span>
+    <h1 class="t-h1">Sistema visual</h1>
+    <p class="t-lead">Una hoja de referencia: cada pieza que aparece en la experiencia, con su razón de ser.</p>
+    <p><a class="btn-text" href="../index.html">← Volver al prototipo</a></p>
+  </header>
+
+  <!-- PALETA -->
+  <section>
+    <h2 class="t-h2">Paleta</h2>
+    <p class="why">Oscuridad como lienzo. El violeta es ella, el verde es él, el blanco es para leer y el dorado se reserva para lo que tiene valor: si todo brilla, nada brilla.</p>
+    <div class="swatches" id="swatches"></div>
+    <p class="label">Proporción aproximada en pantalla</p>
+    <div class="ratio" aria-hidden="true">
+      <i style="flex:62;background:#101211"></i><i style="flex:14;background:#151C19"></i>
+      <i style="flex:8;background:#F4F1F5"></i><i style="flex:6;background:#B99BD5"></i>
+      <i style="flex:5;background:#83B99A"></i><i style="flex:3;background:#7651A5"></i>
+      <i style="flex:2;background:#C6A86B"></i>
+    </div>
+  </section>
+
+  <!-- TIPOGRAFÍA -->
+  <section>
+    <h2 class="t-h2">Tipografía</h2>
+    <p class="why">Cormorant Garamond da la voz editorial; DM Sans, la interfaz que no estorba; Allura aparece solo en dedicatorias y en su nombre, nunca en textos largos.</p>
+    <div class="type-row"><span class="label">Display</span><span class="t-display" style="font-size:clamp(4rem,12vw,7rem)"><span class="t-her">1</span><span class="t-him">2</span></span></div>
+    <div class="type-row"><span class="label">H1 · Cormorant 300</span><span class="t-h1">Las cosas que florecen</span></div>
+    <div class="type-row"><span class="label">H2 · Cormorant 400</span><span class="t-h2">Lo que quedó pendiente</span></div>
+    <div class="type-row"><span class="label">Lead · Cormorant itálica</span><span class="t-lead">Cada sello se abre cuando el anterior ha sido descubierto.</span></div>
+    <div class="type-row"><span class="label">Eyebrow · DM Sans</span><span class="t-eyebrow">Capítulo III</span></div>
+    <div class="type-row"><span class="label">Cuerpo · DM Sans 400</span><span>Texto funcional de interfaz: instrucciones breves, estados y botones. Legible a 16&nbsp;px en cualquier teléfono.</span></div>
+    <div class="type-row"><span class="label">Manuscrita · Allura</span><span class="t-script">Niña Caramelo</span></div>
+  </section>
+
+  <!-- BOTONES -->
+  <section>
+    <h2 class="t-h2">Botones</h2>
+    <p class="why">Cuatro, cada uno con un papel. Ninguno es un bloque de color: la jerarquía la marcan los filetes, el tamaño de la letra y el espacio.</p>
+    <div class="row">
+      <div class="stack"><button class="btn-invite" type="button"><span class="btn-invite__gem"></span>Comenzar<span class="btn-invite__gem"></span></button><span class="label">Principal · narrativo</span></div>
+      <div class="stack"><button class="btn-line" type="button">Volver al índice</button><span class="label">Secundario · él</span></div>
+      <div class="stack"><button class="btn-line btn-line--her" type="button">Releer el capítulo</button><span class="label">Secundario · ella</span></div>
+      <div class="stack"><button class="btn-text" type="button">Empezar de nuevo</button><span class="label">Enlace</span></div>
+      <div class="stack"><button class="icon-btn audio-ctl is-playing" type="button" aria-label="Pausar música"><span class="audio-ctl__bars" aria-hidden="true"><i></i><i></i><i></i></span></button><span class="label">Música</span></div>
+      <div class="stack"><button class="btn-line" type="button" disabled>Descargar APK</button><span class="label">Desactivado · sin enlace</span></div>
+    </div>
+  </section>
+
+  <!-- SELLOS -->
+  <section>
+    <h2 class="t-h2">Sellos de capítulo</h2>
+    <p class="why">El índice es un diario lacrado. Cada sello tiene una silueta de cera propia (generada con ruido). Bloqueado: apagado y sin nombre. Disponible: un aro dorado que respira. Descubierto: cera violeta con su grabado.</p>
+    <div class="row" id="seals"></div>
+  </section>
+
+  <!-- ICONOGRAFÍA -->
+  <section>
+    <h2 class="t-h2">Iconografía</h2>
+    <p class="why">Grabados de línea fina, dibujados para este proyecto. Uno por capítulo; aparecen al lacrar el sello. Sin emojis ni librerías de iconos.</p>
+    <div class="icons" id="icons"></div>
+  </section>
+
+  <!-- PAPEL, PISTAS, OBJETOS -->
+  <section>
+    <h2 class="t-h2">Papel, pistas y objetos</h2>
+    <p class="why">Las texturas se generan con Python (<code>python/textures/paper.py</code>) y se repiten sin costuras. Los objetos se comportan como objetos: el sobre se abre, la tarjeta gira.</p>
+    <div class="row" style="align-items:flex-start">
+      <div class="stack">
+        <div class="envelope" id="env" style="margin-top:7rem" role="button" tabindex="0" aria-label="Abrir sobre">
+          <div class="envelope__letter paper paper--warm"><span class="t-eyebrow" style="color:#7a6a88">Para ti</span></div>
+          <div class="envelope__body"></div>
+          <div class="envelope__flap"></div>
+        </div>
+        <span class="label">Sobre · pulsa para abrir</span>
+      </div>
+      <div class="stack">
+        <div class="flip-card" id="card" role="button" tabindex="0" aria-label="Girar tarjeta">
+          <div class="flip-card__inner">
+            <div class="flip-card__face paper"><div class="stack" style="justify-items:center"><div class="flip-card__stamp">?</div><span class="t-eyebrow">Pregunta 01</span></div></div>
+            <div class="flip-card__face flip-card__face--back paper"><p class="t-lead">Aquí irá una pregunta real.</p></div>
+          </div>
+        </div>
+        <span class="label">Tarjeta · pulsa para girar</span>
+      </div>
+      <div class="stack" style="flex:1;min-width:260px">
+        <div class="hint"><span class="hint__label">Pista</span><span>Lo que no se ve con luz normal, a veces se ve con otra.</span></div>
+        <span class="label">Pista (dorado = algo que recordar)</span>
+        <div class="paper corner-frame" style="padding:var(--s-6)">
+          <span class="t-eyebrow">Papel oscuro</span>
+          <p class="t-lead" style="margin-top:var(--s-2)">Para tarjetas, boletos y marcos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section>
+    <h2 class="t-h2">La carta</h2>
+    <p class="why">El único momento en que el fondo se aclara: papel marfil, tinta violeta oscura, líneas de 60–70 caracteres. Texto de muestra, no es un mensaje.</p>
+    <article class="paper paper--warm letter">
+      <p class="t-script">Querida…</p>
+      <p>Texto de muestra para comprobar la lectura sobre papel. La carta definitiva la escribirás tú; aquí solo se ensaya el tamaño, el interlineado y el color de la tinta.</p>
+    </article>
+  </section>
+
+  <!-- FOTOGRAFÍA -->
+  <section>
+    <h2 class="t-h2">Tratamiento fotográfico</h2>
+    <p class="why">Desaturación leve, sombras hacia el verde, luces hacia el violeta, viñeta y grano. Une fotos tomadas con móviles distintos bajo una misma luz.</p>
+    <figure class="photo photo-demo"><div class="placeholder" role="img" aria-label="Imagen de muestra generada"></div><figcaption class="photo__caption">Fotografía pendiente</figcaption></figure>
+  </section>
+
+  <!-- TRANSICIONES -->
+  <section>
+    <h2 class="t-h2">Transiciones y movimiento</h2>
+    <p class="why">Entre escenas, un círculo de tinta se abre desde el punto que se pulsó y se retira mostrando la siguiente. Dentro de una escena, los elementos emergen de la niebla en orden. Con «movimiento reducido» activado se conserva el orden, sin desplazamientos.</p>
+    <div class="row">
+      <div class="stack">
+        <div class="veil-demo" id="veil-demo"><span class="t-eyebrow">Escena A</span><div class="veil"></div></div>
+        <button class="btn-line" type="button" id="veil-btn">Probar transición</button>
+      </div>
+      <ul class="t-small t-muted" style="max-width:26rem">
+        <li><b class="t-gold">Emerger</b> · 900 ms, desenfoque → nítido.</li>
+        <li><b class="t-gold">Velo</b> · 1,1 s cubrir + 0,9 s retirar.</li>
+        <li><b class="t-gold">Crecer</b> · curva con leve rebote (hojas, sellos).</li>
+        <li><b class="t-gold">Respirar</b> · solo el sello disponible.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { createSealSVG, ensureSealDefs, ICONS } from "../scripts/ui/seal.js";
+
+  const palette = [
+    ["Negro carbón", "#101211", "Fondo general"], ["Negro verdoso", "#151C19", "Superficies y papel"],
+    ["Verde profundo", "#183D32", "Sombras de él"], ["Verde esmeralda", "#287A58", "Enredadera, trazos"],
+    ["Verde suave", "#83B99A", "Texto y detalles de él"], ["Morado profundo", "#352344", "Cera, sombras de ella"],
+    ["Violeta", "#7651A5", "Cera, flores"], ["Lila", "#B99BD5", "Texto y detalles de ella"],
+    ["Blanco cálido", "#F4F1F5", "Lectura"], ["Gris humo", "#A7A3AA", "Texto secundario"],
+    ["Dorado", "#C6A86B", "Pistas, sellos, valor"],
+  ];
+  document.getElementById("swatches").innerHTML = palette.map(([n, h, r]) =>
+    `<div class="sw"><div class="sw__chip" style="background:${h}"></div><b>${n}</b><code>${h}</code><span class="t-muted">${r}</span></div>`).join("");
+
+  ensureSealDefs();
+  const seals = document.getElementById("seals");
+  [["locked", "IV", "card", "Bloqueado"], ["available", "V", "twelve", "Disponible"], ["completed", "I", "flower", "Descubierto"]]
+    .forEach(([st, num, icon, label], i) => {
+      const w = document.createElement("div");
+      w.className = "demo-seal";
+      w.innerHTML = `<span class="seal" data-state="${st}" style="--size:96px"></span><span class="label">${label}</span>`;
+      w.firstChild.append(createSealSVG({ numeral: num, icon, seed: i + 5 }));
+      seals.append(w);
+    });
+
+  const names = { flower: "I · Flores", cloud: "II · Compañero", ticket: "III · Cine", card: "IV · Preguntas", twelve: "V · El 12", pin: "VI · Conexión", letter: "VII · Carta" };
+  document.getElementById("icons").innerHTML = Object.entries(ICONS).map(([k, d]) =>
+    `<figure><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><figcaption>${names[k]}</figcaption></figure>`).join("");
+
+  const toggle = (el, cls) => {
+    const f = () => el.classList.toggle(cls);
+    el.addEventListener("click", f);
+    el.addEventListener("keydown", e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), f()));
+  };
+  toggle(document.getElementById("env"), "is-open");
+  toggle(document.getElementById("card"), "is-flipped");
+
+  const vd = document.getElementById("veil-demo"), v = vd.querySelector(".veil");
+  document.getElementById("veil-btn").addEventListener("click", async () => {
+    v.style.setProperty("--x", "70%"); v.style.setProperty("--y", "60%");
+    v.classList.add("is-covering");
+    await new Promise(r => setTimeout(r, 1150));
+    const s = vd.querySelector(".t-eyebrow");
+    s.textContent = s.textContent.endsWith("A") ? "Escena B" : "Escena A";
+    v.classList.add("is-leaving");
+    await new Promise(r => setTimeout(r, 950));
+    v.classList.remove("is-covering", "is-leaving");
+  });
+</script>
+</body>
+</html>

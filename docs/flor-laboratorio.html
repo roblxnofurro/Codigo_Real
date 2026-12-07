@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>WEB 12 · Laboratorio floral</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles/fonts.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <style>
+    body { background: var(--c-void); }
+    .lab { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; }
+    .lab header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem .5rem; }
+    .lab canvas { width: 100%; height: 100%; min-height: 62svh; display: block; }
+    .stage-name { font-family: var(--font-editorial); font-style: italic; color: var(--c-gold); font-size: 1.1rem; }
+    .controls { display: grid; gap: .9rem; padding: 1rem 1.25rem 1.5rem; border-top: 1px solid var(--c-line); background: rgb(16 18 17 / .9); }
+    .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    .ctl { display: grid; grid-template-columns: 7.5rem 1fr 3rem; align-items: center; gap: .6rem; font-size: .8rem; color: var(--c-smoke); }
+    .ctl input[type=range] { width: 100%; accent-color: var(--c-gold); }
+    .ctl output { text-align: right; font-variant-numeric: tabular-nums; color: var(--c-white); }
+    select { background: var(--c-ink-green); color: var(--c-white); border: 1px solid var(--c-line); border-radius: 3px; min-height: 40px; padding: 0 .6rem; }
+    .fps { font-size: .72rem; color: var(--c-smoke); }
+    @media (min-width: 900px) {
+      .lab { grid-template-columns: 1fr 22rem; grid-template-rows: auto 1fr; }
+      .lab header { grid-column: 1 / -1; }
+      .controls { border-top: 0; border-left: 1px solid var(--c-line); align-content: start; }
+      .lab canvas { min-height: 0; height: calc(100svh - 4rem); }
+    }
+  </style>
+</head>
+<body>
+<div class="lab">
+  <header>
+    <div>
+      <span class="t-eyebrow">Fase 3 · ramo procedural</span>
+      <h1 class="t-h3">Laboratorio floral</h1>
+    </div>
+    <span class="stage-name" id="stage">—</span>
+  </header>
+
+  <canvas id="c" aria-label="Ramo de lirios procedurales creciendo"></canvas>
+
+  <section class="controls">
+    <div class="row">
+      <button class="btn-line" id="replay" type="button">Reproducir desde el inicio</button>
+      <button class="btn-line" id="pause" type="button">Pausa</button>
+      <span class="fps" id="fps"></span>
+    </div>
+    <label class="ctl"><span>Tiempo</span><input type="range" id="time" min="0" max="15.6" step="0.05" value="0"><output id="time-o">0.0 s</output></label>
+    <label class="ctl"><span>Composición</span>
+      <select id="comp"><option value="bouquet" selected>Ramo</option><option value="single">Una flor (prototipo)</option></select><span></span>
+    </label>
+    <label class="ctl"><span>Velocidad</span>
+      <select id="speed"><option value="0.5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option><option value="4">× 4</option></select><span></span>
+    </label>
+    <hr style="border:0;border-top:1px solid var(--c-line);width:100%">
+    <label class="ctl"><span><input type="checkbox" id="ovr"> Forzar apertura</span><input type="range" id="open" min="0" max="1" step="0.01" value="1"><output id="open-o">1.00</output></label>
+    <label class="ctl"><span>Inclinación</span><input type="range" id="tilt" min="-80" max="20" step="1" value="-32"><output id="tilt-o">-32°</output></label>
+    <label class="ctl"><span>Guiñada</span><input type="range" id="yaw" min="-60" max="60" step="1" value="10"><output id="yaw-o">10°</output></label>
+    <label class="ctl"><span>Giro</span><input type="range" id="roll" min="-90" max="90" step="1" value="14"><output id="roll-o">14°</output></label>
+    <label class="ctl"><span>Densidad</span>
+      <select id="density"><option value="1" selected>Completa</option><option value="0.5">Ligera (móviles modestos)</option></select><span></span>
+    </label>
+    <p class="t-small t-muted">Composición del ramo: <code>python/flowers/bouquet.py</code> · Geometría: <code>python/flowers/build.py</code> · Ritmo: <code>TIMELINE</code> en <code>scripts/flowers/bloom-scene.js</code></p>
+    <p><a class="btn-text" href="../index.html">← Volver a WEB 12</a></p>
+  </section>
+</div>
+
+<script type="module">
+  import { createBloomScene } from "../scripts/flowers/bloom-scene.js";
+  const $ = id => document.getElementById(id);
+  const canvas = $("c");
+  let scene;
+
+  async function make() {
+    scene?.destroy();
+    scene = await createBloomScene(canvas, {
+      density: Number($("density").value),
+      composition: $("comp").value,
+      onStage: s => { $("stage").textContent = s; },
+    });
+    $("time").max = scene.duration;
+    scene.setSpeed(Number($("speed").value));
+    applyView();
+    scene.replay();
+  }
+
+  function applyView() {
+    const v = k => Number($(k).value);
+    scene.setOverrides({
+      tilt: v("tilt"), yaw: v("yaw"), roll: v("roll"),
+      openness: $("ovr").checked ? v("open") : null,
+    });
+    $("tilt-o").textContent = `${v("tilt")}°`;
+    $("yaw-o").textContent = `${v("yaw")}°`;
+    $("roll-o").textContent = `${v("roll")}°`;
+    $("open-o").textContent = v("open").toFixed(2);
+  }
+
+  ["tilt", "yaw", "roll", "open", "ovr"].forEach(id => $(id).addEventListener("input", applyView));
+  $("replay").onclick = () => scene.replay();
+  $("pause").onclick = () => { scene.pause(); };
+  $("time").addEventListener("input", e => scene.seek(Number(e.target.value)));
+  $("speed").onchange = e => scene.setSpeed(Number(e.target.value));
+  $("density").onchange = make;
+  $("comp").onchange = make;
+
+  // Indicador: tiempo y fotogramas por segundo
+  let frames = 0, t0 = performance.now();
+  (function tick(now) {
+    frames++;
+    if (now - t0 > 1000) { $("fps").textContent = `${frames} fps`; frames = 0; t0 = now; }
+    if (scene) { $("time").value = scene.time.toFixed(2); $("time-o").textContent = `${scene.time.toFixed(1)} s`; }
+    requestAnimationFrame(tick);
+  })(performance.now());
+
+  make();
+</script>
+</body>
+</html>

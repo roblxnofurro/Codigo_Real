@@ -1,0 +1,210 @@
+/* =============================================================
+   WEB 12 · main.css
+   Tokens del sistema visual, base y tipografía.
+   Todo color, tamaño o tiempo del proyecto sale de aquí.
+   ============================================================= */
+
+:root {
+  /* ---- Paleta base (brief) ---------------------------------- */
+  --c-carbon:      #101211;  /* fondo general                    */
+  --c-ink-green:   #151C19;  /* superficies, papel oscuro          */
+  --c-green-deep:  #183D32;  /* sombras verdes, bordes de él       */
+  --c-emerald:     #287A58;  /* verde vivo: solo trazos y detalles */
+  --c-green-soft:  #83B99A;  /* verde legible sobre oscuro         */
+  --c-purple-deep: #352344;  /* sombras violetas, cera             */
+  --c-violet:      #7651A5;  /* violeta vivo: cera, flores         */
+  --c-lilac:       #B99BD5;  /* violeta legible sobre oscuro       */
+  --c-white:       #F4F1F5;  /* texto principal                    */
+  --c-smoke:       #A7A3AA;  /* texto secundario                   */
+  --c-gold:        #C6A86B;  /* pistas, sellos, lo valioso         */
+
+  /* ---- Derivados ---------------------------------------------- */
+  --c-void:        #0A0C0B;  /* negro del prólogo (más hondo)      */
+  --c-line:        rgb(244 241 245 / 0.12);   /* filetes finos     */
+  --c-line-gold:   rgb(198 168 107 / 0.45);
+  --c-gold-glow:   rgb(198 168 107 / 0.22);
+  --c-lilac-glow:  rgb(185 155 213 / 0.20);
+  --c-green-glow:  rgb(131 185 154 / 0.16);
+
+  /* ---- Roles semánticos (usar estos en componentes) ------------ */
+  --bg:            var(--c-carbon);
+  --surface:       var(--c-ink-green);
+  --text:          var(--c-white);
+  --text-muted:    var(--c-smoke);
+  --her:           var(--c-lilac);      /* ella */
+  --her-strong:    var(--c-violet);
+  --him:           var(--c-green-soft); /* él   */
+  --him-strong:    var(--c-emerald);
+  --accent:        var(--c-gold);       /* valor, pista, recuerdo */
+
+  /* ---- Tipografía ---------------------------------------------- */
+  --font-editorial: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
+  --font-ui:        "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script:    "Allura", "Segoe Script", cursive;
+
+  --fs-display: clamp(8rem, 44vw, 15rem);
+  --fs-h1:      clamp(2.3rem, 8vw, 3.9rem);
+  --fs-h2:      clamp(1.7rem, 5.4vw, 2.5rem);
+  --fs-h3:      clamp(1.3rem, 3.8vw, 1.6rem);
+  --fs-lead:    clamp(1.2rem, 3.6vw, 1.45rem);   /* editorial, Cormorant */
+  --fs-body:    1rem;
+  --fs-small:   0.875rem;
+  --fs-eyebrow: 0.7rem;
+  --fs-script:  clamp(2.6rem, 11vw, 4.4rem);
+
+  --tracking-eyebrow: 0.34em;
+  --tracking-display: 0.08em;
+
+  /* ---- Espacio (escala 4px) ------------------------------------ */
+  --s-1: 0.25rem; --s-2: 0.5rem;  --s-3: 0.75rem; --s-4: 1rem;
+  --s-5: 1.5rem;  --s-6: 2rem;    --s-7: 3rem;    --s-8: 4.5rem; --s-9: 7rem;
+  --measure: 34rem;         /* ancho cómodo de lectura */
+  --tap: 48px;              /* objetivo táctil mínimo  */
+
+  /* ---- Forma y profundidad --------------------------------------- */
+  --radius-s: 3px;          /* casi recto: papel, no "app" */
+  --radius-m: 6px;
+  --shadow-paper: 0 1px 0 rgb(255 255 255 / 0.04) inset,
+                  0 18px 40px -18px rgb(0 0 0 / 0.85),
+                  0 2px 6px rgb(0 0 0 / 0.5);
+  --shadow-deep:  0 40px 80px -30px rgb(0 0 0 / 0.95);
+
+  /* ---- Tiempo ------------------------------------------------- */
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);      /* llega suave */
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);      /* cinematográfica */
+  --ease-organic: cubic-bezier(0.34, 1.25, 0.64, 1); /* crecer con leve rebote */
+  --t-quick: 180ms;
+  --t-base:  420ms;
+  --t-slow:  900ms;
+  --t-scene: 1600ms;
+
+  /* ---- Texturas (generadas por python/textures/paper.py) ------- */
+  --tex-grain: url("../assets/images/textures/grain.webp");
+  --tex-paper-dark: url("../assets/images/textures/paper-dark.webp");
+  --tex-paper-warm: url("../assets/images/textures/paper-warm.webp");
+
+  color-scheme: dark;
+}
+
+/* ---- Reset mínimo -------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, h3, h4, p, figure, blockquote, ul, ol { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+img, svg, canvas { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:where(button, a) { -webkit-tap-highlight-color: transparent; }
+
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Película de grano sobre toda la interfaz: le quita lo "digital". */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image: var(--tex-grain);
+  background-size: 256px;
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+}
+
+/* ---- Tipografía ------------------------------------------------ */
+.t-display {
+  font-family: var(--font-editorial);
+  font-weight: 300;
+  font-size: var(--fs-display);
+  line-height: 0.9;
+  letter-spacing: var(--tracking-display);
+}
+.t-h1, .t-h2, .t-h3 {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+.t-h1 { font-size: var(--fs-h1); font-weight: 300; }
+.t-h2 { font-size: var(--fs-h2); }
+.t-h3 { font-size: var(--fs-h3); font-weight: 500; }
+.t-lead {
+  font-family: var(--font-editorial);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.t-eyebrow {
+  font-family: var(--font-ui);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.t-script {
+  font-family: var(--font-script);
+  font-size: var(--fs-script);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--her);
+}
+.t-numeral {               /* números romanos de capítulo */
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.12em;
+}
+.t-small { font-size: var(--fs-small); }
+.t-her  { color: var(--her); }
+.t-him  { color: var(--him); }
+.t-gold { color: var(--accent); }
+.t-muted { color: var(--text-muted); }
+
+::selection { background: var(--c-purple-deep); color: var(--c-white); }
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-s);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Marca de contenido provisional: siempre visible y reconocible. */
+.editable {
+  outline: 1px dashed rgb(198 168 107 / 0.35);
+  outline-offset: 3px;
+}
+.editable::before {
+  content: "editable";
+  display: inline-block;
+  margin-right: 0.5em;
+  padding: 0 0.4em;
+  font: 500 0.55rem/1.6 var(--font-ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--c-carbon);
+  background: var(--c-gold);
+  border-radius: 2px;
+  vertical-align: middle;
+}
