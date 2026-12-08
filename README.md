@@ -148,7 +148,6 @@ el definitivo.
 | VI | `ch6.app.screenshots` | Capturas reales (rutas a imágenes); sin ellas se muestra una ilustración marcada como tal |
 | VI | `ch6.download.url` | Enlace del APK. Con un `https://` válido se activan el botón y el QR; con `null`, ambos quedan desactivados |
 | VII | `ch7.letter.date` | Fecha o lugar opcional de la carta (hoy `null`, oculta) |
-| Cierre | `closing.title` | Título de la pantalla final (hoy el provisional «Gracias por llegar hasta aquí») |
 
 Las fotos van en `assets/images/` y se indican con su ruta relativa
 (por ejemplo `"assets/images/camiseta.webp"`). Recuerda que GitHub Pages es
@@ -279,7 +278,7 @@ y correcciones en [`docs/pruebas-fase-8.md`](docs/pruebas-fase-8.md).
 ## Posibles mejoras
 
 - **APK estable:** subirlo a GitHub Releases, en una versión firmada de
-  publicación en lugar de `app-debug`. El enlace de MediaFire puede caducar.
+  publicación en lugar de `app-debug`. Hoy se descarga desde una página de MediaFire.
 - **Música:** añadir un archivo de música autorizado (`audio.src`).
 - **Capturas de la app:** usar capturas reales en el capítulo VI.
 - **Privacidad:** si quieres que el contenido no sea legible en el código

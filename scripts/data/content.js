@@ -51,7 +51,7 @@ export const CONTENT = {
   journal: {
     eyebrow: "Índice",
     title: "El diario",
-    lead: { value: "Sigue la enredadera. Ella sabe hasta dónde has llegado.", editable: true },
+    lead: "Sigue la enredadera. Ella sabe hasta dónde has llegado.",
     progress: "{n} de {total} sellos descubiertos",
     continueLabel: "Continuar",
     allDone: "Todos los sellos están abiertos",
@@ -348,10 +348,9 @@ export const CONTENT = {
       button: "Descargar el APK",
       unavailable: "Descarga pendiente: el enlace todavía no está listo",
       note: "Android pedirá permiso para instalar aplicaciones de origen desconocido.",
-      // Enlace facilitado en el brief. Los enlaces directos de MediaFire
-      // (downloadNNNN.mediafire.com/…) suelen caducar: si deja de
-      // funcionar, sustitúyelo por uno estable (p. ej. GitHub Releases).
-      url: "https://download1514.mediafire.com/t3svcx7cnhsgJeLr3VvPIQL09jN0xzDirn276r5C6KEXcX1Ry91Xg9861w_TJnhTTxvNse29mWs9TfncTl2KDz_8FOCL_WL-7XmGLJcqjgeghRtCDrAdCeNGJUqdGfULlJZcMTAakMS4MiC7Hag-q6QkmkztpWTjc4l1bjcwP8oK/tohoc6z7ih5zeri/app-debug.apk",
+      // Página de descarga de MediaFire (no caduca como los enlaces
+      // directos downloadNNNN.mediafire.com). El QR y el botón la abren.
+      url: "https://www.mediafire.com/file/tohoc6z7ih5zeri/app-debug.apk/file",
     },
   },
 
@@ -431,7 +430,7 @@ export const CONTENT = {
   /* ---- Cierre ------------------------------------------------------ */
   closing: {
     eyebrow: "Fin del diario",
-    title: { value: "Gracias por llegar hasta aquí", editable: true },
+    title: "Hasta pronto",
     // Texto de cierre (definitivo). Cada elemento es un párrafo.
     text: [
       "Gracias por acompañarme en este pequeño recorrido, Niña Caramelo. Espero que entre sus páginas hayas encontrado detalles que te hicieran sonreír y que guardes un pedacito de este regalo con el mismo cariño con el que lo preparé para ti.",

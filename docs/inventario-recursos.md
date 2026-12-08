@@ -52,7 +52,7 @@ Ninguno de estos es una imagen copiada. Todos son originales y se pueden editar:
 
 | Dónde | Enlace | Estado |
 |---|---|---|
-| `ch6.download.url` | Enlace directo de MediaFire a `app-debug.apk` (94,8 MB) | Funcionaba el 7-12-2026. Es un enlace temporal: **puede caducar** |
+| `ch6.download.url` | Página de descarga de MediaFire de `app-debug.apk` (94,8 MB) | Facilitada el 8-12-2026. Más estable que el enlace directo; depende de que el archivo siga en MediaFire |
 | `fonts/LICENSES.md` | https://openfontlicense.org | Solo como referencia de texto |
 
 ## Archivos que se conservan aunque no se usan
