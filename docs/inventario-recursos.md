@@ -22,7 +22,7 @@ el QR.
 | `flowers/lily.json` | 243 KB (98 KB con gzip) | Generado por `python/flowers/build.py` | Propio |
 | `flowers/plant-bouquet.json` | 37 KB | Generado por `python/flowers/build.py` | Propio |
 | `flowers/plant-single.json` | 7 KB | Generado por `python/flowers/build.py` | Propio |
-| `audio/` | — | Vacía: aquí irá la música autorizada | — |
+| `audio/cancion.mp3` | 20 MB (22 min 49 s, 122 kbps) | Canción elegida por el autor; una sola vuelta de su archivo `Song.mp3`, que la repetía durante una hora | La que tenga la grabación original: el autor responde de su uso |
 
 ## Recursos dibujados en código
 

@@ -116,7 +116,7 @@ assets/
                             grain.png ya no se usa)
   icons/favicon.svg
   flowers/                  Geometría generada (lily.json, plant-bouquet.json, plant-single.json)
-  audio/                    (vacío) aquí irá el archivo de música autorizado
+  audio/cancion.mp3         La canción (una vuelta; se repite en bucle)
 docs/
   design-system.md          Decisiones del sistema visual
   sistema-visual.html       Hoja de referencia interactiva
@@ -155,10 +155,11 @@ público: no subas nada que no quieras que cualquiera con el enlace pueda ver.
 
 ## Música
 
-Copia un archivo **autorizado** en `assets/audio/` y escribe su ruta en
-`CONTENT.audio.src` (por ejemplo `"assets/audio/tema.mp3"`). Sin archivo, la
-experiencia funciona igual y el panel de sonido lo indica. Nada suena antes
-de que la persona pulse un botón.
+Suena `assets/audio/cancion.mp3` (ruta en `CONTENT.audio.src`). Empieza al
+pulsar «Comenzar» en la invitación, nunca antes, y se repite en bucle. Se
+descarga poco a poco mientras suena, no entera al abrir la web. Para
+cambiarla, copia otro archivo en `assets/audio/` y cambia la ruta; con
+`null` la experiencia funciona en silencio.
 
 ## Capítulo IV sellado
 
@@ -279,7 +280,6 @@ y correcciones en [`docs/pruebas-fase-8.md`](docs/pruebas-fase-8.md).
 
 - **APK estable:** subirlo a GitHub Releases, en una versión firmada de
   publicación en lugar de `app-debug`. Hoy se descarga desde una página de MediaFire.
-- **Música:** añadir un archivo de música autorizado (`audio.src`).
 - **Capturas de la app:** usar capturas reales en el capítulo VI.
 - **Privacidad:** si quieres que el contenido no sea legible en el código
   público, cifrarlo con una contraseña, o publicar desde un repositorio

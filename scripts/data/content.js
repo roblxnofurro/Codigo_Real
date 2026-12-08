@@ -453,7 +453,8 @@ export const CONTENT = {
   audio: {
     // Ruta relativa a un archivo AUTORIZADO, p. ej. "assets/audio/tema.mp3".
     // Mientras sea null no se reproduce música y el panel lo indica.
-    src: null,
+    // La canción que eligió él (una vuelta de la pieza; se repite en bucle).
+    src: "assets/audio/cancion.mp3",
     title: null,
     panelTitle: "Sonido",
     musicLabel: "Música",
