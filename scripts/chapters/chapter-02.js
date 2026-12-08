@@ -240,7 +240,7 @@ export default {
           <span class="t-eyebrow t-gold" data-name-eyebrow></span>
           <p class="t-script apa__name" data-name></p>
           <div class="photo apa__photo" data-photo hidden></div>
-          <p class="apa__message" data-message></p>
+          <div class="apa__message" data-message></div>
           <p class="hint apa__gift"><span class="hint__label">✦</span><span data-gift></span></p>
         </section>
       </div>`));
@@ -258,7 +258,19 @@ export default {
     setText($("[data-reveal]", root), R.reveal);
     setText($("[data-name-eyebrow]", root), T.nameEyebrow);
     setText($("[data-name]", root), T.name);
-    setText($("[data-message]", root), T.message);
+    // Mensaje: título opcional y uno o varios párrafos.
+    const msg = $("[data-message]", root);
+    if (T.messageTitle) {
+      const h = document.createElement("p");
+      h.className = "apa__message-title";
+      setText(h, T.messageTitle);
+      msg.append(h);
+    }
+    for (const para of [].concat(T.message ?? [])) {
+      const p = document.createElement("p");
+      setText(p, para);
+      msg.append(p);
+    }
     setText($("[data-gift]", root), T.gift);
     if (T.photo) {                       // foto propia del peluche (opcional)
       const img = new Image();

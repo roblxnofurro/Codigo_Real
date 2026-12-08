@@ -10,3 +10,6 @@ desktop.ini
 .vscode/
 # Claude local
 .claude/settings.local.json
+
+# Investigación privada (conversaciones personales: nunca publicar)
+research/

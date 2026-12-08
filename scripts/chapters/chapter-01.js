@@ -35,7 +35,7 @@ export default {
         </div>
         <div class="bloom__dedication" data-dedication hidden>
           <span class="t-script bloom__eyebrow" data-ded-eyebrow></span>
-          <p class="bloom__text" data-ded-text></p>
+          <div class="bloom__text" data-ded-text></div>
           <button class="btn-text" type="button" data-replay></button>
         </div>
       </div>`));
@@ -48,7 +48,13 @@ export default {
     setText($("[data-intro-text]", root), T.intro);
     setText($("[data-start-label]", root), T.start);
     setText($("[data-ded-eyebrow]", root), T.dedicationEyebrow);
-    setText($("[data-ded-text]", root), T.dedication);
+    // La dedicatoria admite un párrafo o una lista de párrafos.
+    const dedText = $("[data-ded-text]", root);
+    for (const para of [].concat(T.dedication ?? [])) {
+      const p = document.createElement("p");
+      setText(p, para);
+      dedText.append(p);
+    }
     setText($("[data-replay]", root), T.replay);
 
     let scene = null;

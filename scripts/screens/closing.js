@@ -20,7 +20,7 @@ export function mount(root, app) {
         <span class="t-eyebrow reveal" style="--i:2" data-eyebrow></span>
         <h1 class="t-h1 reveal" style="--i:3" id="closing-title" tabindex="-1" data-title></h1>
         <div class="rule reveal" style="--i:4" aria-hidden="true"><i></i></div>
-        <p class="t-lead reveal" style="--i:5" data-text></p>
+        <div class="t-lead closing__text reveal" style="--i:5" data-text></div>
         <div class="closing__actions reveal" style="--i:6">
           <button class="btn-line btn-line--her" type="button" data-journal></button>
           <button class="btn-text" type="button" data-home></button>
@@ -31,7 +31,12 @@ export function mount(root, app) {
   const scene = $(".closing", root);
   setText($("[data-eyebrow]", scene), T.eyebrow);
   setText($("[data-title]", scene), T.title);
-  setText($("[data-text]", scene), T.text);
+  // El texto admite un párrafo o una lista de párrafos.
+  for (const para of [].concat(T.text ?? [])) {
+    const p = document.createElement("p");
+    setText(p, para);
+    $("[data-text]", scene).append(p);
+  }
   setText($("[data-journal]", scene), T.toJournal);
   setText($("[data-home]", scene), T.toHome);
   $("[data-journal]", scene).addEventListener("click", e => app.go(ROUTES.journal(), { point: centerOf(e.currentTarget) }));

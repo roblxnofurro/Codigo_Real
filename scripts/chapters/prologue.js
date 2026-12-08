@@ -31,9 +31,11 @@ export function mount(root, app) {
 
         <article class="invitation paper paper--warm" data-letter hidden>
           <span class="t-eyebrow invitation__eyebrow" data-eyebrow></span>
+          <p class="invitation__greeting" data-greeting></p>
           <p class="invitation__to t-script" data-letter-recipient></p>
           <div class="rule invitation__rule" aria-hidden="true"><i></i></div>
-          <p class="invitation__text" data-text></p>
+          <div class="invitation__text" data-text></div>
+          <p class="invitation__closing" data-closing></p>
           <p class="invitation__sign" data-sign></p>
           <button class="btn-invite btn-invite--ink" type="button" data-begin>
             <span class="btn-invite__gem"></span><span data-cta></span><span class="btn-invite__gem"></span>
@@ -51,7 +53,15 @@ export function mount(root, app) {
   setText($("[data-hint]", scene), T.envelopeHint);
   setText($("[data-eyebrow]", scene), T.eyebrow);
   setText($("[data-letter-recipient]", scene), T.recipient);
-  setText($("[data-text]", scene), T.text);
+  setText($("[data-greeting]", scene), T.greeting);
+  setText($("[data-closing]", scene), T.closing);
+  // `text` admite un párrafo o una lista de párrafos.
+  const textBox = $("[data-text]", scene);
+  for (const para of [].concat(T.text ?? [])) {
+    const p = document.createElement("p");
+    setText(p, para);
+    textBox.append(p);
+  }
   setText($("[data-sign]", scene), T.signature);
   setText($("[data-cta]", scene), T.cta);
   env.setAttribute("aria-label", `Sobre para ${typeof T.recipient === "string" ? T.recipient : T.recipient.value}. Pulsa para abrirlo.`);

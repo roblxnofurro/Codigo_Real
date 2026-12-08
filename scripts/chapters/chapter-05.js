@@ -62,7 +62,7 @@ export default {
         <section class="twelve__finale" data-finale hidden>
           <svg class="twelve__dial" viewBox="0 0 320 320" role="img" data-dial></svg>
           <span class="t-eyebrow t-gold" data-why-eyebrow></span>
-          <p class="twelve__why" data-why></p>
+          <div class="twelve__why" data-why></div>
         </section>
       </div>`));
 
@@ -75,7 +75,12 @@ export default {
     setText(q("[data-intro]"), T.intro);
     setText(q("[data-instruction]"), T.instruction);
     setText(q("[data-why-eyebrow]"), T.whyEyebrow);
-    setText(q("[data-why]"), T.why);
+    // El porqué admite un párrafo o una lista de párrafos.
+    for (const para of [].concat(T.why ?? [])) {
+      const p = document.createElement("p");
+      setText(p, para);
+      q("[data-why]").append(p);
+    }
     btns.forEach((b, k) => b.setAttribute("aria-label", `${fill(T.tileLabel, { n: k + 1 })}: ${tiles[k].n}`));
 
     /* ---- Operaciones descubiertas ---- */

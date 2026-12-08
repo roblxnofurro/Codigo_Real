@@ -30,7 +30,7 @@ Ninguno de estos es una imagen copiada. Todos son originales y se pueden editar:
 
 - **Flores (capítulo I):** geometría procedural dibujada en `<canvas>` por
   `scripts/flowers/`.
-- **Apa (capítulo II):** silueta SVG original y alusiva en `chapter-02.js`. No
+- **Appa (capítulo II):** silueta SVG original y alusiva en `chapter-02.js`. No
   copia arte de la serie.
 - **Sellos de lacre e iconos:** SVG en `scripts/ui/seal.js`.
 - **Mapa GPS e ilustración del teléfono (capítulo VI):** SVG en

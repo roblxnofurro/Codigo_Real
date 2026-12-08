@@ -108,6 +108,7 @@ export default {
             <p class="t-lead t-muted" data-lead></p>
             <div class="gcard" data-card>
               <div class="gcard__inside paper paper--warm">
+                <div class="gcard__face" data-card-face hidden></div>
                 <div class="photo" data-card-photo hidden></div>
                 <p data-card-text></p>
               </div>
@@ -125,7 +126,7 @@ export default {
           <section class="cine__finale" data-finale hidden>
             <span class="t-eyebrow t-gold" data-f-eyebrow></span>
             <p class="t-h2" data-f-title></p>
-            <p class="cine__finale-text" data-f-text></p>
+            <div class="cine__finale-text" data-f-text></div>
           </section>
         </section>
       </div>`));
@@ -156,12 +157,41 @@ export default {
     setText(q("[data-v-title]"), T.popcorn.voucherTitle);
     setText(q("[data-v-note]"), T.popcorn.voucherNote);
     setText(q("[data-shirt-label]"), T.shirt.action);
-    setText(q("[data-shirt-caption]"), T.shirt.caption);
+    // Texto de la camiseta: título y cierre opcionales, uno o varios párrafos.
+    const shirtCap = q("[data-shirt-caption]");
+    const capLine = (v, cls) => {
+      if (v == null) return;
+      const p = document.createElement("p");
+      if (cls) p.className = cls;
+      setText(p, v);
+      shirtCap.append(p);
+    };
+    capLine(T.shirt.captionTitle, "cine__cap-title");
+    [].concat(T.shirt.caption ?? []).forEach(v => capLine(v));
+    capLine(T.shirt.captionClosing, "cine__cap-closing");
     setText(q("[data-card-label]"), T.card.action);
     setText(q("[data-card-text]"), T.card.text);
+    if (T.card.face) {
+      const face = q("[data-card-face]");
+      face.innerHTML = spiderFace(T.card.faceAlt);
+      face.hidden = false;
+    }
     setText(q("[data-f-eyebrow]"), T.finale.eyebrow);
     setText(q("[data-f-title]"), T.finale.title);
-    setText(q("[data-f-text]"), T.finale.text);
+    // Mensaje de cierre: título, párrafos, frase final y firma (todos opcionales menos el texto).
+    const finText = q("[data-f-text]");
+    const finLine = (v, cls) => {
+      if (v == null) return;
+      const p = document.createElement("p");
+      if (cls) p.className = cls;
+      setText(p, v);
+      finText.append(p);
+    };
+    finLine(T.finale.textTitle, "cine__cap-title");
+    [].concat(T.finale.text ?? []).forEach(v => finLine(v));
+    finLine(T.finale.closing, "cine__cap-closing");
+    finLine(T.finale.signoff, "cine__signoff");
+    finLine(T.finale.signature, "cine__signature");
     for (const [sel, src, alt] of [["[data-shirt-photo]", T.shirt.photo, T.shirt.photoAlt], ["[data-card-photo]", T.card.photo, T.card.photoAlt]]) {
       if (!src) continue;
       const box = q(sel);
@@ -308,73 +338,83 @@ export default {
 
 /* =============================================================
    Vaso de palomitas (Canvas 2D)
-   Cada toque hace saltar unas palomitas desde el fondo del vaso; caen
-   con gravedad y se apilan sobre un mapa de alturas. El bucle solo
-   corre mientras hay palomitas en el aire.
+   Cada palomita tiene reservado un sitio en una cúpula que asoma por
+   encima del borde del vaso. Los sitios se ordenan de abajo arriba, así
+   que el vaso se llena de forma pareja: la palomita n siempre cae en el
+   sitio n, tanto al animar como al restaurar el progreso guardado. El
+   bucle solo corre mientras hay palomitas en el aire.
    ============================================================= */
 function createPopcorn(canvas, { target, onPop }) {
   const ctx = canvas.getContext("2d");
   const W = 260, H = 250;                         // espacio lógico
   const cup = { top: 96, bottom: 236, wTop: 150, wBot: 108 };
-  const cx = W / 2, COL = 4;
-  const cols = Math.ceil(W / COL);
-  let pile, flying = [], settled = [], raf = 0, dpr = 1, seed = 7;
+  const cx = W / 2;
+  let flying = [], settled = [], raf = 0, dpr = 1, seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
-  function reset() { pile = new Float32Array(cols).fill(cup.top + 34);  // el fondo del vaso ya está lleno; se ve crecer la cúpula
-    settled = []; flying = []; seed = 7; }
+  /* Sitios de la cúpula: filas al tresbolillo dentro de media elipse que
+     se apoya en el borde del vaso. Se busca la altura que da justo
+     `target` sitios (o alguno más; los de arriba sobran). */
+  const ROW = 9, GAP = 11, BASE = cup.top + 3, HALF = cup.wTop / 2 + 3;
+  function domeSlots(height) {
+    const out = [];
+    for (let j = 0; ; j++) {
+      const h = j * ROW;
+      if (h > height) break;
+      const hw = HALF * Math.sqrt(Math.max(0, 1 - (h / height) ** 2)) - 5;
+      const off = j % 2 ? GAP / 2 : 0;
+      for (let x = -Math.floor(hw / GAP) * GAP - off; x <= hw; x += GAP) {
+        if (Math.abs(x) <= hw) out.push({ x: cx + x, y: BASE - h, row: j });
+      }
+    }
+    return out;
+  }
+  let domeH = 30;
+  while (domeSlots(domeH).length < target) domeH += 2;
+  const slots = (() => {
+    seed = 3;
+    const list = domeSlots(domeH).map(sl => ({
+      x: sl.x + (rnd() - 0.5) * 4,
+      y: sl.y + (rnd() - 0.5) * 3,
+      row: sl.row,
+      k: rnd(),                                    // orden dentro de la fila
+    }));
+    list.sort((p, q) => p.row - q.row || p.k - q.k);
+    return list.slice(0, target);
+  })();
+
+  function reset() { settled = []; flying = []; seed = 7; }
   reset();
 
-  function halfWidthAt(y) {
-    const k = (y - cup.top) / (cup.bottom - cup.top);
-    return (cup.wTop + (cup.wBot - cup.wTop) * Math.max(0, Math.min(1, k))) / 2 - 6;
-  }
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = W * dpr; canvas.height = H * dpr;
   }
   size();
 
-  /** Sitio donde se posa una palomita que cae en x. */
-  function landing(x, r) {
-    const c = Math.max(0, Math.min(cols - 1, Math.round(x / COL)));
-    return pile[c] - r * 0.8;
-  }
-  function settle(k) {
-    const c = Math.round(k.x / COL);
-    for (let d = -3; d <= 3; d++) {
-      const i = c + d;
-      if (i < 0 || i >= cols) continue;
-      const lift = k.r * 1.5 * (1 - Math.abs(d) / 4);
-      pile[i] = Math.min(pile[i], k.y - lift * 0.6 + k.r * 0.3);
-    }
-    settled.push(k);
-  }
   function kernel(x, y) {
     return { x, y, r: 6 + rnd() * 3, rot: rnd() * 6.28, lobes: 3 + Math.floor(rnd() * 2), tone: rnd() };
   }
-  /** Dónde caería una palomita: dentro del vaso, con el montón en cúpula. */
-  function targetX() {
-    const level = Math.min(...pile.subarray(Math.round((cx - 40) / COL), Math.round((cx + 40) / COL)));
-    const hw = halfWidthAt(Math.max(cup.top, level)) * (level < cup.top ? 0.85 : 1);
-    return cx + (rnd() * 2 - 1) * hw * 0.92;
-  }
+  /** Sitio de la siguiente palomita (las que vuelan ya tienen el suyo). */
+  const nextSlot = () => slots[Math.min(settled.length + flying.length, slots.length - 1)];
 
   function fillInstant(n) {
     reset();
-    for (let i = 0; i < n; i++) { const k = kernel(targetX(), 0); k.y = landing(k.x, k.r); settle(k); }
+    for (let i = 0; i < Math.min(n, slots.length); i++) {
+      const sl = slots[i];
+      settled.push(kernel(sl.x, sl.y));
+    }
     draw();
   }
   function burst(n) {
     for (let i = 0; i < n; i++) {
-      const tx = targetX();
+      const sl = nextSlot();
       const k = kernel(cx + (rnd() - 0.5) * 30, cup.bottom - 30);
       const flight = 0.9 + rnd() * 0.3;            // segundos
-      const ty = landing(tx, k.r);
       const g = 900;
-      k.vx = (tx - k.x) / flight;
-      k.vy = (ty - k.y - 0.5 * g * flight * flight) / flight;
-      k.g = g; k.t = 0; k.flight = flight; k.tx = tx; k.delay = i * 0.07;
+      k.vx = (sl.x - k.x) / flight;
+      k.vy = (sl.y - k.y - 0.5 * g * flight * flight) / flight;
+      k.g = g; k.t = 0; k.flight = flight; k.tx = sl.x; k.ty = sl.y; k.delay = i * 0.07;
       flying.push(k);
     }
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
@@ -387,7 +427,7 @@ function createPopcorn(canvas, { target, onPop }) {
       if (k.delay > 0) { k.delay -= dt; if (k.delay <= 0) onPop(); continue; }
       k.t += dt;
       k.x += k.vx * dt; k.vy += k.g * dt; k.y += k.vy * dt; k.rot += dt * 6;
-      if (k.t >= k.flight) { k.x = k.tx; k.y = landing(k.x, k.r); k.done = true; settle(k); }
+      if (k.t >= k.flight) { k.x = k.tx; k.y = k.ty; k.done = true; settled.push(k); }
     }
     flying = flying.filter(k => !k.done);
     draw();
@@ -419,8 +459,9 @@ function createPopcorn(canvas, { target, onPop }) {
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    // Palomitas apiladas (detrás del borde del vaso solo por debajo de él)
+    // Palomitas apiladas y las que aún suben por dentro del vaso: detrás de él
     settled.forEach(drawKernel);
+    flying.forEach(k => { if (k.delay <= 0 && k.y >= cup.top) drawKernel(k); });
     // Vaso: rayas violeta y crema, contorno dorado
     ctx.save();
     cupPath();
@@ -447,7 +488,7 @@ function createPopcorn(canvas, { target, onPop }) {
     ctx.stroke();
     // Las que asoman por encima del borde se dibujan delante
     settled.forEach(k => { if (k.y < cup.top + 4) drawKernel(k); });
-    flying.forEach(k => { if (k.delay <= 0) drawKernel(k); });
+    flying.forEach(k => { if (k.delay <= 0 && k.y < cup.top) drawKernel(k); });
   }
 
   return {
@@ -455,4 +496,36 @@ function createPopcorn(canvas, { target, onPop }) {
     show: () => draw(),
     destroy: () => { cancelAnimationFrame(raf); raf = 0; },
   };
+}
+
+/* =============================================================
+   Carita de la tarjeta (pendiente 3)
+   Máscara arácnida dibujada a mano en SVG: cara roja, telaraña que
+   sale del entrecejo y dos ojos blancos. Es un dibujo original y
+   alusivo, no una imagen de la película.
+   ============================================================= */
+function spiderFace(label) {
+  const C = [100, 108];                                   // centro de la telaraña
+  const HEAD = "M100 14 C152 14 182 54 182 106 C182 160 146 204 100 206 C54 204 18 160 18 106 C18 54 48 14 100 14 Z";
+  const rays = 14, rings = [26, 50, 76, 104, 134];
+  const pt = (a, r) => [C[0] + Math.cos(a) * r, C[1] + Math.sin(a) * r].map(n => n.toFixed(1)).join(" ");
+  let web = "";
+  for (let i = 0; i < rays; i++) web += `M${C.join(" ")} L${pt((i / rays) * Math.PI * 2, 150)} `;
+  for (const r of rings) {
+    for (let i = 0; i < rays; i++) {
+      const a0 = (i / rays) * Math.PI * 2, a1 = ((i + 1) / rays) * Math.PI * 2;
+      web += `M${pt(a0, r)} Q${pt((a0 + a1) / 2, r * 0.86)} ${pt(a1, r)} `;   // hilos combados hacia el centro
+    }
+  }
+  return `
+    <svg viewBox="0 0 200 220" role="img" aria-label="${label ?? ""}">
+      <defs><clipPath id="spider-head"><path d="${HEAD}"/></clipPath></defs>
+      <path d="${HEAD}" fill="#C8202B"/>
+      <path d="${web}" fill="none" stroke="#5E0E14" stroke-width="1.6" stroke-linecap="round" clip-path="url(#spider-head)"/>
+      <path d="${HEAD}" fill="none" stroke="#5E0E14" stroke-width="3"/>
+      <g fill="#FDFBF7" stroke="#141414" stroke-width="6" stroke-linejoin="round">
+        <path d="M88 100 C74 74 48 64 34 72 C30 96 52 122 86 114 Z"/>
+        <path d="M112 100 C126 74 152 64 166 72 C170 96 148 122 114 114 Z"/>
+      </g>
+    </svg>`;
 }

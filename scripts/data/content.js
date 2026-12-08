@@ -33,12 +33,17 @@ export const CONTENT = {
     recipient: "Niña Caramelo",
     envelopeHint: "Rompe el lacre",
     eyebrow: "Una invitación",
-    // Texto narrativo provisional (no es un mensaje personal).
-    text: {
-      value: "Este diario tiene siete sellos. Cada uno guarda algo, y solo se abre cuando el anterior ha sido descubierto.",
-      editable: true,
-    },
-    signature: { value: "— Firma", editable: true },
+    // Invitación inicial (texto definitivo). Cada elemento de `text` es un párrafo.
+    greeting: "Para mi",
+    text: [
+      "Quería preparar algo diferente/curioso para ti.",
+      "Un pequeño lugar donde pudiera reunir algunos detalles, palabras, recuerdos y sorpresas que he querido compartir contigo.",
+      "No todo está a simple vista. Algunas cosas tendrás que descubrirlas, otras tendrán que abrirse y quizá encuentres alguna que te haga recordar un momento especial.",
+      "Preparé cada capítulo con una intención. No hay afán por terminarlo ni una manera correcta de recorrerlo. Quiero que lo disfrutes, que tengas curiosidad por lo que viene y que te permitas sorprenderte un poquito.",
+      "Así que, niña caramelo, esta pequeña aventura es para ti.",
+    ],
+    closing: "¿Empezamos?",
+    signature: "— Niño Crocante",
     cta: "Comenzar",
   },
 
@@ -68,7 +73,7 @@ export const CONTENT = {
     { id: "ch1", numeral: "I",   title: "Las cosas que florecen",  icon: "flower" },
     { id: "ch2", numeral: "II",  title: "Un pequeño compañero",    icon: "cloud"  },
     { id: "ch3", numeral: "III", title: "Lo que quedó pendiente",  icon: "ticket" },
-    { id: "ch4", numeral: "IV",  title: "Preguntas sin respuesta", icon: "card"   },
+    { id: "ch4", numeral: "IV",  title: "Todo lo que querías conocer de mí", icon: "card" },
     { id: "ch5", numeral: "V",   title: "El significado del 12",   icon: "twelve" },
     { id: "ch6", numeral: "VI",  title: "Siempre conectados",      icon: "pin"    },
     { id: "ch7", numeral: "VII", title: "Lo que quería decirte",   icon: "letter" },
@@ -81,10 +86,14 @@ export const CONTENT = {
     start: "Sembrar la semilla",
     hint: "Toca la tierra para sembrar",
     dedicationEyebrow: "Para ti",
-    dedication: {
-      value: "Aquí irá tu dedicatoria del ramo. Edítala en scripts/data/content.js → ch1.dedication.",
-      editable: true,
-    },
+    // Dedicatoria del ramo (texto definitivo). Cada elemento es un párrafo.
+    dedication: [
+      "Quería regalarte flores porque sí, porque pensé en ti y porque considero que mereces recibir cosas bonitas.",
+      "Eres una niña muy aplicada, inteligente y valiente. Admiro la dedicación que pones en las cosas que haces, la manera en que afrontas tus días y esa capacidad que tienes de seguir adelante incluso cuando las cosas no son tan sencillas.",
+      "Eres hermosa, por dentro y por fuera, y tienes muchas otras cualidades que quizá no te digo tan seguido como debería.",
+      "Ojalá estas flores puedan recordarte lo especial que eres y lo bonito que es encontrar a alguien como tú.",
+      "No necesitas una ocasión especial para merecer flores. A veces simplemente hace falta pensar en alguien y querer alegrarle un poquito el día.",
+    ],
     replay: "Verla crecer de nuevo",
     canvasLabel: "Un ramo de lirios violeta crece y se abre",
   },
@@ -114,20 +123,22 @@ export const CONTENT = {
       reveal: "Ver la respuesta",
       revealed: "Era «yip yip».",
     },
-    name: "Apa",
-    nameEyebrow: "Tu pequeño compañero",
-    message: {
-      value: "Aquí irá tu mensaje sobre Apa. Edítalo en scripts/data/content.js → ch2.message.",
-      editable: true,
-    },
-    gift: {
-      value: "Aquí irá la frase que acompaña la entrega del peluche (ch2.gift).",
-      editable: true,
-    },
+    name: "Appa",
+    nameEyebrow: "Quien viaja entre las nubes",
+    // Mensaje sobre Appa (texto definitivo). Cada elemento de `message` es un párrafo.
+    messageTitle: "Un pequeño compañero para ti. ☁️",
+    message: [
+      "Hay compañeros que hacen que cualquier aventura sea un poquito mejor, que están ahí para acompañarte en los viajes y que, sin importar lo lejos que vayan, siempre encuentran el camino de regreso.",
+      "Por eso pensé en Appa.",
+      "Quizá no pueda volar ni llevarte sobre sus lomos por el cielo, pero espero que pueda acompañarte en algunos momentos, hacerte sonreír y convertirse en un pequeño compañero de aventuras.",
+      "Ahora tendrá una nueva persona a quien acompañar y cuidar.",
+      "Espero que le des un lugarcito especial.",
+    ],
+    gift: "Y bueno, no podía dejar que Appa se quedara sin conocer a su nueva compañera de aventuras. Así que ahora es tuyo. Cuídalo mucho, otey?",
     // Foto TUYA del peluche para la revelación (opcional). No uses imágenes
     // de la serie: GitHub Pages es público.
-    photo: null,          // p. ej. "assets/images/apa.webp"
-    photoAlt: "Apa, el peluche",
+    photo: null,          // p. ej. "assets/images/appa.webp"
+    photoAlt: "Appa, el peluche",
     skyLabel: "Cielo nocturno con nubes y una constelación escondida",
   },
 
@@ -156,10 +167,7 @@ export const CONTENT = {
       action: "Hacer palomitas",
       progress: "{n} de {total}",
       voucherTitle: "Vale por un vaso de palomitas",
-      voucherNote: {
-        value: "Escribe aquí las condiciones de la deuda: quién la paga, cuándo y de qué tamaño es el vaso (ch3.popcorn.voucherNote).",
-        editable: true,
-      },
+      voucherNote: "Por aquel vaso de palomitas pendiente, no te preocupes. La deuda queda saldada hoy. Corre por cuenta de Niño Crocante. 🍿",
       claim: "Guardar el vale",
       claimed: "Vale guardado",
     },
@@ -167,10 +175,16 @@ export const CONTENT = {
       title: "La camiseta",
       lead: "Estaba preparada para ese día.",
       action: "Desdoblarla",
-      caption: {
-        value: "Aquí irá lo que quieras contar de la camiseta (ch3.shirt.caption).",
-        editable: true,
-      },
+      // Texto de la camiseta (definitivo): título, párrafos y frase final.
+      captionTitle: "Un estreno, dos camisetas y un plan pendiente. 🎬",
+      caption: [
+        "Recuerdas que habías propuesto que fuéramos vestidos igual para el estreno de la película?",
+        "Me pareció una idea muy bonita y quise hacerla realidad. Por eso preparé una camiseta para cada uno, pensando en ese pequeño detalle que nos haría compartir algo más ese día.",
+        "Al final, por diferentes circunstancias, no pudimos llevar a cabo ese plan como lo habíamos imaginado.",
+        "Pero eso no significa que la idea haya dejado de gustarme ni que haya olvidado aquel pequeño plan.",
+        "Así que las camisetas siguen teniendo su historia y, quién sabe, quizá todavía podamos encontrar la ocasión para usarla juntos.",
+      ],
+      captionClosing: "Porque algunos planes merecen una segunda oportunidad.",
       photo: null,          // p. ej. "assets/images/camiseta.webp"
       photoAlt: "La camiseta",
     },
@@ -178,66 +192,82 @@ export const CONTENT = {
       title: "La tarjeta",
       lead: "También esperaba su momento.",
       action: "Abrir la tarjeta",
-      text: {
-        value: "Aquí irá lo que dice la tarjeta, o una foto de ella (ch3.card.text / ch3.card.photo).",
-        editable: true,
-      },
+      // La tarjeta es solo una carita con forma de Spider-Man (dibujo SVG
+      // original y alusivo, no una imagen de la película). Sin texto.
+      face: true,
+      faceAlt: "Una carita con forma de Spider-Man",
+      text: null,
       photo: null,
       photoAlt: "La tarjeta",
     },
     finale: {
       eyebrow: "Fin de la función",
       title: "La función sigue pendiente",
-      text: {
-        value: "Aquí irá tu mensaje para cerrar el capítulo (ch3.finale.text).",
-        editable: true,
-      },
+      // Mensaje de cierre (definitivo): título, párrafos, frase final y firma.
+      textTitle: "Y así queda esta pequeña historia... 🎬",
+      text: [
+        "Algunas cosas no salieron como las habíamos imaginado. El estreno, las camisetas y ese plan de compartir la película juntos tuvieron que esperar.",
+        "Pero hay detalles que siguen teniendo sentido incluso cuando los planes cambian.",
+        "Las palomitas ya tienen dueño, las camisetas todavía esperan su estreno y esta pequeña historia aún tiene una parte pendiente.",
+        "Quizá algún día podamos recuperar ese plan y añadirle un recuerdo bonito.",
+        "Por ahora, quería que supieras que no olvidé aquella idea y que me hizo ilusión prepararla para nosotros.",
+      ],
+      closing: "Fin de este capítulo, pero no de los planes pendientes.",
+      signoff: "Con cariño,",
+      signature: "Niño Crocante. 💜",
     },
   },
 
-  /* ---- Capítulo IV · Preguntas sin respuesta ------------------------
-     Preguntas REALES que ella te hizo y TUS respuestas. Aquí solo hay
-     huecos marcados: no se ha inventado ninguna.
-     Para añadir o quitar tarjetas, añade o quita elementos de "cards";
-     la escena se adapta sola (el aspecto de cada tarjeta varía con su
-     posición: sello, lacre, cinta o matasellos). */
+  /* ---- Capítulo IV · Todo lo que querías conocer de mí -------------
+     Aquí SOLO van textos de interfaz. Sus preguntas y tus respuestas NO
+     están en este archivo: van cifradas en scripts/data/ch4-sellado.js
+     (GitHub Pages es público). Para cambiarlas, edita el JSON privado
+     (research/preguntas/respuestas/capitulo4.privado.json) y vuelve a
+     sellarlo: node tools/sellar-capitulo-04.mjs <json> */
   ch4: {
-    intro: "Algunas preguntas se quedaron esperando su respuesta. Aquí están, guardadas.",
-    instruction: "Toca una tarjeta para abrirla.",
+    lock: {
+      eyebrow: "Este capítulo está sellado",
+      // Cómo sabrá ella la palabra (sin escribirla: el código es público).
+      text: "Pista: la palabra es el nombre que lleva el sobre de la invitación.",
+      label: "Palabra",
+      placeholder: "Escribe la palabra",
+      submit: "Romper el sello",
+      working: "Abriendo…",
+      wrong: "Esa no es la palabra. Inténtalo de nuevo.",
+      empty: "Escribe la palabra primero.",
+      unsupported: "Este navegador no puede abrir el sello. Prueba con otro más reciente.",
+      provisional: "Sellado con una palabra de PRUEBA: vuelve a sellarlo con la tuya antes de publicar.",
+    },
+    // Introducción (texto definitivo): título y párrafos.
+    introTitle: "Las preguntas que quedaron pendientes.",
+    intro: [
+      "Hay cosas que se quedan dando vueltas en la cabeza, conversaciones que no terminan y preguntas que, por alguna razón, nunca llegamos a responder.",
+      "Cuando recién nos estábamos conociendo, hubo muchas preguntas que compartimos. Algunas encontraron su respuesta, otras quedaron olvidadas entre conversaciones y unas cuantas todavía esperan su momento.",
+      "Quise volver a ellas porque creo que merecen un espacio. No para cambiar lo que ya pasó, sino para conocer un poquito más de aquello que quizás nos faltó descubrir.",
+      "Aquí encontrarás algunas de esas preguntas. Tómate tu tiempo, porque hay respuestas que merecen ser leídas con calma.",
+      "Y quién sabe, quizás entre todas encuentres alguna cuya respuesta llevabas esperando desde hace tiempo.",
+    ],
+    instruction: "Elige un legajo para abrirlo.",
+    bundleEyebrow: "Legajo {numeral}",
+    bundleProgress: "{n} de {total}",
+    bundleDone: "{total} de {total} ✦",
+    bundleLabel: "Legajo {numeral}: {title}. {n} de {total} respondidas",
+    back: "Volver a la mesa",
     cardLabel: "Tarjeta {n} de {total}",
     stateClosed: "Cerrada",
     stateOpen: "Abierta",
     stateAnswered: "Respondida",
     questionEyebrow: "Me preguntaste",
+    thenEyebrow: "Entonces te dije",
     answerEyebrow: "Mi respuesta",
-    reveal: "Leer la respuesta",
-    close: "Guardar la tarjeta",
+    reveal: "Leer mi respuesta",
+    later: "Guardar para después",
+    close: "Cerrar",
+    save: "Guardar la tarjeta",
     progress: "{n} de {total} respondidas",
-    finale: {
-      eyebrow: "Todas respondidas",
-      text: {
-        value: "Aquí irá tu mensaje para cerrar el capítulo (ch4.finale.text).",
-        editable: true,
-      },
-    },
-    cards: [
-      {
-        question: { value: "Pregunta 1: escribe aquí la pregunta real (ch4.cards[0].question).", editable: true },
-        answer:   { value: "Respuesta 1: escribe aquí tu respuesta (ch4.cards[0].answer).", editable: true },
-      },
-      {
-        question: { value: "Pregunta 2: escribe aquí la pregunta real (ch4.cards[1].question).", editable: true },
-        answer:   { value: "Respuesta 2: escribe aquí tu respuesta (ch4.cards[1].answer).", editable: true },
-      },
-      {
-        question: { value: "Pregunta 3: escribe aquí la pregunta real (ch4.cards[2].question).", editable: true },
-        answer:   { value: "Respuesta 3: escribe aquí tu respuesta (ch4.cards[2].answer).", editable: true },
-      },
-      {
-        question: { value: "Pregunta 4: escribe aquí la pregunta real (ch4.cards[3].question).", editable: true },
-        answer:   { value: "Respuesta 4: escribe aquí tu respuesta (ch4.cards[3].answer).", editable: true },
-      },
-    ],
+    finaleEyebrow: "Todas respondidas",
+    // El mensaje final va dentro del contenido sellado ("finale").
+    finaleMissing: { value: "Aquí irá tu mensaje final (campo «finale» del JSON privado).", editable: true },
   },
 
   /* ---- Capítulo V · El significado del 12 ---------------------------
@@ -253,27 +283,30 @@ export const CONTENT = {
       {
         a: 3, b: 9,
         label: null,     // p. ej. una fecha corta, "3 · 9", si quieres mostrarla
-        meaning: { value: "Aquí irá qué significa 3 + 9 (ch5.pairs[0].meaning).", editable: true },
+        meaning: "Representa las fechas de las dos citas que tenía planeadas contigo.",
       },
       {
         a: 6, b: 6,
         label: null,
-        meaning: { value: "Aquí irá qué significa 6 + 6 (ch5.pairs[1].meaning).", editable: true },
+        meaning: "Representa el mes y el año de tu nacimiento.",
       },
       {
         a: 4, b: 8,
         label: null,
-        meaning: { value: "Aquí irá qué significa 4 + 8 (ch5.pairs[2].meaning).", editable: true },
+        meaning: "Representa el mes y el año de mi nacimiento.",
       },
     ],
     // Fragmentos que no forman 12 con ningún otro (dan algo de juego).
     // Elige números que no completen 12 con los de arriba ni entre sí.
     decoys: [5, 10],
     whyEyebrow: "Por qué WEB 12",
-    why: {
-      value: "Aquí irá por qué la web se llama WEB 12 (ch5.why).",
-      editable: true,
-    },
+    // Por qué WEB 12 (texto definitivo). Cada elemento es un párrafo.
+    why: [
+      "El significado del 12 es que reúne tres coincidencias que tienen un significado especial para nosotros.",
+      "Lo bonito es que, aunque cada suma representa algo diferente, todas llegan al mismo número.",
+      "El 12 termina siendo una pequeña conexión entre tres cosas: los momentos que quería compartir contigo, el día en que llegaste al mundo y el día en que llegué yo.",
+      "No es solamente un número que se repite, sino una forma curiosa de reunir un poquito de nuestras historias en uno solo.",
+    ],
     compositionLabel: "Las tres sumas que forman el 12",
   },
 
@@ -297,16 +330,10 @@ export const CONTENT = {
     app: {
       eyebrow: "Aplicación Android",
       name: "Mamaster GPS",
-      tagline: { value: "Una creación personal. Un pequeño regalo tecnológico.", editable: true },
-      description: {
-        value: "Aquí irá la descripción definitiva de Mamaster GPS (ch6.app.description).",
-        editable: true,
-      },
-      purposeTitle: "Para qué sirve",
-      purpose: {
-        value: "Aquí irá el propósito de la aplicación, contado por ti (ch6.app.purpose).",
-        editable: true,
-      },
+      tagline: "Para que nunca tengas que volver a preguntarte en que hueco estoy",
+      description: "Mamaster GPS es un pequeño sistema de localización creado para que puedas saber dónde estoy y seguir mis movimientos desde tu dispositivo.",
+      purposeTitle: "¿Para qué sirve?",
+      purpose: "Sirve para que puedas ubicarme en tiempo real, consultar dónde me encuentro y tener una referencia de mi ubicación cuando lo necesites.",
       // Representación ilustrada mientras no haya capturas reales.
       mockNote: "Ilustración, no es una captura de la app",
       // Capturas REALES de la app, p. ej. ["assets/images/app/1.webp", …]
@@ -343,21 +370,25 @@ export const CONTENT = {
       hint: "Rompe el lacre",
     },
     letter: {
-      date: { value: "Fecha o lugar (ch7.letter.date)", editable: true },
-      greeting: { value: "Saludo (ch7.letter.greeting)", editable: true },
+      date: null,       // sin fecha ni lugar (pon un texto si lo quieres)
+      greeting: "Para mi Niña Caramelo.",
       // Un elemento por párrafo: añade o quita los que necesites.
       body: [
-        { value: "Primer párrafo de tu carta (ch7.letter.body[0]).", editable: true },
-        { value: "Segundo párrafo (ch7.letter.body[1]).", editable: true },
-        { value: "Tercer párrafo (ch7.letter.body[2]).", editable: true },
+        "Si llegaste hasta aquí, probablemente ya hayas recorrido todos los pequeños rincones que preparé para ti.",
+        "Quería reunir algunas cosas que me hacía ilusión compartir contigo. Recuerdos, curiosidades, preguntas, detalles y pequeñas ocurrencias que, por separado, quizás no parezcan demasiado, pero que para mí tenían un significado especial.",
+        "A veces pienso en lo rápido que pasan las cosas. En todas esas experiencias que todavía nos gustaría vivir, las conversaciones que dejamos a medias, las preguntas que olvidamos responder y los pequeños momentos que, sin darnos cuenta, terminan convirtiéndose en recuerdos.",
+        "Supongo que por eso me gusta tanto preparar estas cosas. Me hace ilusión imaginarte descubriendo cada detalle, encontrar una manera diferente de compartir algo contigo o simplemente tener un motivo para sacarte una sonrisa.",
+        "También quiero que sepas que disfruto mucho de las cosas sencillas. Saber cómo estuvo tu día, escuchar alguna de tus historias, conocer lo que te interesa o descubrir algo nuevo de ti. A veces no hace falta que ocurra nada extraordinario para que un momento sea especial.",
+        "Sé que no siempre he sabido hacer las cosas de la mejor manera. He tenido errores, cosas que pude haber expresado diferente y momentos en los que mis buenas intenciones no necesariamente terminaron siendo suficientes. No quiero ignorar eso ni hacer como si no hubiera ocurrido. Hay cosas que también me corresponde aprender y mejorar.",
+        "Pero, entre tantas cosas, hay algo que sí quería hacer: compartir contigo un poquito de lo que soy, de lo que pienso y de todas esas pequeñas ideas que se me ocurren cuando quiero preparar algo para alguien que me importa.",
+        "No sé qué detalles recordarás más de este recorrido, cuáles te habrán hecho reír o cuáles te habrán parecido curiosos. Tampoco necesitas quedarte con todo. Me basta con que hayas podido disfrutarlo a tu manera.",
+        "Gracias por dedicarle un ratito de tu tiempo a este pequeño proyecto, por cada conversación, cada experiencia y cada recuerdo que ha terminado formando parte de estas páginas.",
+        "Espero que encuentres algo bonito al recordar este recorrido, así como yo encontré algo bonito al prepararlo.",
       ],
-      closing: { value: "Despedida (ch7.letter.closing)", editable: true },
-      signature: { value: "Firma", editable: true },
+      closing: "Con cariño,",
+      signature: "Tu Niño Crocante.",
       // Posdata que conecta la carta con la pista física en tinta invisible.
-      postscript: {
-        value: "P. D.: Hay algo escrito que no se ve a simple vista. Búscalo con luz violeta (ch7.letter.postscript).",
-        editable: true,
-      },
+      postscript: "P. D.: No todo lo que quería dejarte está escrito a simple vista. Hay unas palabras escondidas que esperan ser descubiertas.",
       readLabel: "Carta leída",
     },
     secret: {
@@ -367,33 +398,24 @@ export const CONTENT = {
       placeholder: "Escribe lo que encontraste",
       submit: "Abrir el sello",
       wrong: "El sello no reconoce esa palabra.",
-      // ⚠ PROVISIONAL: la clave debe coincidir con lo que escribas en
-      // tinta invisible en la pista física. Se compara sin mayúsculas,
-      // tildes, espacios ni signos. Puedes aceptar varias.
-      answers: ["violeta"],
+      // La clave coincide con lo que escribas en tinta invisible en la
+      // pista física. Se compara sin mayúsculas, tildes, espacios ni
+      // signos. Puedes aceptar varias.
+      answers: ["te quiero"],
       lampHint: "Mueve la luz sobre el papel",
       lampButton: "Encender la lámpara",
       found: "Lo encontraste",
-      message: {
-        value: "Aquí irá el mensaje secreto que se revela con la luz violeta (ch7.secret.message).",
-        editable: true,
-      },
+      message: "Aún no se ha entregado el último detalle.",
       paperLabel: "Papel con un mensaje escrito en tinta invisible",
     },
     message: {
       eyebrow: "Lo que quería decirte",
-      text: {
-        value: "Aquí irá tu mensaje personal final (ch7.message.text).",
-        editable: true,
-      },
+      text: "Mi Niña Caramelo, preparé cada pequeño detalle con mucha ilusión, porque me gusta encontrar maneras de hacerte sonreír, compartir contigo cosas bonitas y crear recuerdos que algún día podamos mirar con cariño. Gracias por ser parte de ellos.",
     },
     // No describas aquí la sorpresa: el código es público.
     surprise: {
       eyebrow: "Una última cosa",
-      text: {
-        value: "La última sorpresa no cabe en una pantalla. (ch7.surprise.text)",
-        editable: true,
-      },
+      text: 'Hay algo más que quería compartir contigo, pero esta vez preferí hacerlo de una manera "diferente".',
     },
   },
 
@@ -410,7 +432,11 @@ export const CONTENT = {
   closing: {
     eyebrow: "Fin del diario",
     title: { value: "Gracias por llegar hasta aquí", editable: true },
-    text: { value: "Aquí irá tu texto de cierre del diario (closing.text).", editable: true },
+    // Texto de cierre (definitivo). Cada elemento es un párrafo.
+    text: [
+      "Gracias por acompañarme en este pequeño recorrido, Niña Caramelo. Espero que entre sus páginas hayas encontrado detalles que te hicieran sonreír y que guardes un pedacito de este regalo con el mismo cariño con el que lo preparé para ti.",
+      "Por ahora me despido, pero te prometo que, mientras tenga la oportunidad, seguiré buscando pequeñas maneras de compartir contigo momentos bonitos y hacerte sonreír.",
+    ],
     toJournal: "Volver al diario",
     toHome: "Volver al inicio",
   },
