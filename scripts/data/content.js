@@ -229,8 +229,8 @@ export const CONTENT = {
       eyebrow: "Este capítulo está sellado",
       // Cómo sabrá ella la palabra (sin escribirla: el código es público).
       text: "Pista: la palabra es el nombre que lleva el sobre de la invitación.",
-      label: "Palabra",
-      placeholder: "Escribe la palabra",
+      label: "contraseña",
+      placeholder: "Escribe las palabras",
       submit: "Romper el sello",
       working: "Abriendo…",
       wrong: "Esa no es la palabra. Inténtalo de nuevo.",
